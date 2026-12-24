@@ -1,0 +1,15 @@
+system           /system         erofs   ro                                  wait,logical,first_stage_mount
+system           /system         ext4    ro                                  wait,logical,first_stage_mount
+system_ext       /system_ext     erofs   ro                                  wait,logical,first_stage_mount
+system_ext       /system_ext     ext4    ro                                  wait,logical,first_stage_mount
+product          /product        erofs   ro                                  wait,logical,first_stage_mount
+product          /product        ext4    ro                                  wait,logical,first_stage_mount
+vendor           /vendor         erofs   ro                                  wait,logical,first_stage_mount
+vendor           /vendor         ext4    ro                                  wait,logical,first_stage_mount
+odm              /odm            erofs   ro                                  wait,logical,first_stage_mount
+odm              /odm            ext4    ro                                  wait,logical,first_stage_mount
+
+/metadata        ext4    /dev/block/bootdevice/by-name/metadata              flags=display="Metadata";backup=1;wrappedkey
+/data            f2fs    /dev/block/bootdevice/by-name/userdata              flags=fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0,metadata_encryption=aes-256-xts:wrappedkey_v0,keydirectory=/metadata/vold/metadata_encryption,fsverity
+/data            ext4    /dev/block/bootdevice/by-name/userdata              flags=fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0,metadata_encryption=aes-256-xts:wrappedkey_v0,keydirectory=/metadata/vold/metadata_encryption,fsverity
+/super           emmc    /dev/block/bootdevice/by-name/super                 flags=display="Super";backup=1;flashimg=1
